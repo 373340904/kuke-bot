@@ -912,6 +912,15 @@ function loadSetData(cid) {
     // 兼容旧格式：如果没有global字段，整个文件就是全局设置
     const globalData = raw.global || raw;
     const merged = { ...getDefaultSetData(), ...globalData };
+    // 剔除历史遗留、已下线功能的脏键，只保留当前白名单内的功能开关
+    const validFeatureIds = new Set(FEATURE_CATEGORIES.flatMap(c => c.features.map(f => f.id)));
+    if (merged.features && typeof merged.features === 'object') {
+      const cleanedFeatures = {};
+      for (const [key, enabled] of Object.entries(merged.features)) {
+        if (validFeatureIds.has(key)) cleanedFeatures[key] = !!enabled;
+      }
+      merged.features = cleanedFeatures;
+    }
     // 如果指定了群号，且有群设置，就合并群设置（群设置优先）
     if (cid && raw.groups && raw.groups[String(cid)]) {
       const groupData = raw.groups[String(cid)];
