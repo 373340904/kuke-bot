@@ -915,7 +915,8 @@ function loadSetData(cid) {
     // 剔除历史遗留、已下线功能的脏键，只保留当前白名单内的功能开关
     const validFeatureIds = new Set(FEATURE_CATEGORIES.flatMap(c => c.features.map(f => f.id)));
     if (merged.features && typeof merged.features === 'object') {
-      const cleanedFeatures = {};
+      // 以默认白名单功能为底，补齐旧配置缺失的开关；再用旧配置中的合法键覆盖
+      const cleanedFeatures = { ...getDefaultSetData().features };
       for (const [key, enabled] of Object.entries(merged.features)) {
         if (validFeatureIds.has(key)) cleanedFeatures[key] = !!enabled;
       }
