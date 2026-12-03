@@ -949,12 +949,10 @@ function getDefaultSetData() {
     chatModel: 'glm-4-flash',
     visionModel: 'glm-4v-flash',
     features: {
-      ai_chat: true, checkin: true, weather: true, express: true, vote: true,
-      music: true, draw: true, werewolf: true, telepathy: true,
-      
-      forbidden: true, blacklist: true, mute: true, welcome: true,
-      activity: true, broadcast: true, image_recognition: true,
-      points: true, special_blacklist: true, online: true
+      ai_chat: true, image_recognition: true,
+      checkin: true, weather: true, music: true, draw: true, vote: true,
+      forbidden: true, blacklist: true, special_blacklist: true, mute: true,
+      welcome: true, activity: true, broadcast: true, online: true
     },
     groupAI: {},
     personality: { tone: 'normal', length: 'medium', markdown: true, temperature: 0.7 }
@@ -1007,17 +1005,7 @@ const FEATURE_CATEGORIES = [
     { id: 'weather', name: '天气', desc: '查询天气' },
     { id: 'music', name: '音乐播放', desc: '搜索播放音乐' },
     { id: 'draw', name: 'AI绘图', desc: 'AI生成图片' },
-    { id: 'express', name: '快递查询', desc: '查询快递物流' },
-    { id: 'points', name: '积分抽奖', desc: '积分、抽奖、每日金句' }
-  ]},
-  { name: '🎮 游戏娱乐', features: [
-    { id: 'vote', name: '投票', desc: '发起投票' },
-    { id: 'werewolf', name: '狼人杀', desc: '狼人杀游戏' },
-    { id: 'telepathy', name: '心灵感应', desc: '默契度游戏' },
-    { id: 'undercover', name: '谁是卧底', desc: '卧底游戏' },
-    { id: 'story', name: '故事接龙', desc: 'AI故事接龙' },
-    { id: 'fate', name: '命运抉择', desc: '互动剧情冒险' },
-    { id: 'diy', name: 'DIY自制指令', desc: '自定义指令' }
+    { id: 'vote', name: '投票', desc: '发起投票' }
   ]},
   { name: '🔧 群管理', features: [
     { id: 'forbidden', name: '违禁词', desc: '违禁词检测' },
